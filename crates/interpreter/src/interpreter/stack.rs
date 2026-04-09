@@ -292,7 +292,9 @@ impl Stack {
             // eliminating an intermediate copy,
             // which is a condition we know to be true in this context.
             let top = self.data.as_mut_ptr().add(len - 1);
-            core::ptr::swap_nonoverlapping(top.sub(n), top.sub(n_m_index), 1);
+            let tmp = *top.sub(n);
+            *top.sub(n) = *top.sub(n_m_index);
+            *top.sub(n_m_index) = tmp;
         }
         true
     }
